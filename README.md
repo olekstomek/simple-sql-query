@@ -153,8 +153,11 @@ w tej wersji, ale kilka rzeczy jest dobrym materiałem do nauki:
   kto może zmienić `zapytanie.txt`, ten może też wykonać `DROP TABLE`.
   W aplikacji użylibyśmy zapytań parametryzowanych (`PreparedStatement`, `JdbcTemplate`).
 - **Logowanie jako `root` bez hasła** jest akceptowalne tylko lokalnie.
-- **Brak obsługi błędów**: przy błędnym zapytaniu `mysqli_query` zwraca `false`,
-  a `display_errors` jest wyłączone, więc strona po cichu pokazuje pusty wynik.
+- **Brak obsługi błędów**: wynik `mysqli_query` nie jest sprawdzany, a `display_errors`
+  jest wyłączone, więc przy błędnym zapytaniu nie widać komunikatu bazy. Na PHP 7
+  `mysqli_query` zwraca `false` i strona po cichu pokazuje pusty wynik. Na PHP 8
+  kończy się to błędem krytycznym (od 8.1 mysqli domyślnie rzuca `mysqli_sql_exception`,
+  a w 8.0 `mysqli_num_rows(false)` rzuca `TypeError`), więc strona urywa się bez wyjaśnienia.
 - **Brak kluczy obcych** w `samochody.sql`: kolumny `wypozyczenia.idklienta` i `idauta`
   nie mają `FOREIGN KEY`, więc baza pozwoli dodać wypożyczenie nieistniejącego auta.
 - **Typy kolumn**: kwoty (`ubezpieczenie`, `naleznosc`) są w `INT`. W systemach płatności

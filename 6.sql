@@ -11,7 +11,8 @@
 -- Dlaczego nie ORDER BY ubezpieczenie DESC LIMIT 1 (pierwotna wersja)?
 --   Ta wersja działa na obecnych danych, ale ma ukryty błąd przy remisie.
 --   Jeśli dwa auta mają tak samo drogie ubezpieczenie, LIMIT 1 zwróci tylko
---   jedno z nich i to losowo wybrane (kolejność remisów nie jest określona).
+--   jedno z nich i nie wiadomo które (kolejność remisów nie jest określona,
+--   może się zmienić np. po dodaniu indeksu albo aktualizacji bazy).
 --   Analogia z Kotlina:
 --     ORDER BY ... LIMIT 1  ~  auta.maxByOrNull { it.ubezpieczenie }
 --                              (zawsze jeden element, nawet przy remisie)
